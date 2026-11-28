@@ -49,6 +49,13 @@ export interface PlaceGroupRequest extends CultureKeyed {
      * Velmar", "Velmar Mountains". Tags and `bare` don't apply.
      */
     feature?: FeatureType;
+    /**
+     * The group's features stand out on their map (the biggest of their
+     * kind, say): about half the time each takes a great form where its
+     * type has them ("Great Velmar Lake", "Grand Velmar Range", now and
+     * then just "Great Sea"). Only with `feature`.
+     */
+    great?: boolean;
 }
 /**
  * Groups that leave out their culture each pick one from the pool. Groups
