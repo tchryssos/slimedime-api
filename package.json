@@ -1,6 +1,6 @@
 {
   "name": "@tchryssos/slimedime-api",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Request and response types, and option lists, for slimedime's generator API. Generated from slimedime; don't edit by hand.",
   "type": "module",
   "exports": {

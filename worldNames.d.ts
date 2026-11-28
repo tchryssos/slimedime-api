@@ -9,7 +9,9 @@ export declare const WORLD_NAMES_PATH = "/api/rpg/world/names";
 /** Longest seed used; a longer one is cut to this length. */
 export declare const MAX_SEED_LENGTH = 128;
 /** Most place groups, and most people groups, in one request. */
-export declare const MAX_GROUPS = 64;
+export declare const MAX_GROUPS = 128;
+/** Longest `cultureKey` used; a longer one is cut to this length. */
+export declare const MAX_CULTURE_KEY_LENGTH = 64;
 /** Most names in one place group. */
 export declare const MAX_PLACES_PER_GROUP = 100;
 /**
@@ -26,13 +28,29 @@ export interface CultureFilter {
     allow?: (CultureCategory | CultureOption)[];
     exclude?: (CultureCategory | CultureOption)[];
 }
-export interface PlaceGroupRequest {
+export interface PlaceGroupRequest extends CultureKeyed {
     /** Left out, the group picks one from the request's `cultures`. */
     culture?: CultureOption;
     /** 1 to MAX_PLACES_PER_GROUP. Defaults to 1. */
     count?: number;
     /** Narrow the affixes to these meanings. */
     tags?: PlaceTag[];
+    /**
+     * Names with no prefix or suffix, just the generated stem: for whole
+     * lands, where "Creek" or "Mount" would describe a spot.
+     */
+    bare?: boolean;
+}
+/**
+ * Groups that leave out their culture each pick one from the pool. Groups
+ * with the same `cultureKey`, places and people alike, pick together and
+ * get the same one: a realm's name, its towns and its rulers, say.
+ */
+export interface CultureKeyed {
+    cultureKey?: string;
+}
+/** A people group: the person generator's form values, and a culture key. */
+export interface PeopleGroupRequest extends PersonRequest, CultureKeyed {
 }
 export interface WorldNamesRequest {
     /** The same seed and groups give the same names. */
@@ -43,7 +61,7 @@ export interface WorldNamesRequest {
      * The person generator's form values, one group each. A group without a
      * culture picks one from `cultures` for the whole group.
      */
-    people?: PersonRequest[];
+    people?: PeopleGroupRequest[];
 }
 export interface WorldNamesResponse {
     /** One list per place group, in request order. */
