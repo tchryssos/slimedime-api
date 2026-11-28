@@ -8,8 +8,12 @@ import type { FeatureType, PlaceTag } from './places.js';
 export declare const WORLD_NAMES_PATH = "/api/rpg/world/names";
 /** Longest seed used; a longer one is cut to this length. */
 export declare const MAX_SEED_LENGTH = 128;
-/** Most place groups, and most people groups, in one request. */
-export declare const MAX_GROUPS = 128;
+/**
+ * Most place groups, and most people groups, in one request. Room for a
+ * big map's realms and its features, a group per culture and feature
+ * type; MAX_NAMES is what bounds the work.
+ */
+export declare const MAX_GROUPS = 512;
 /** Longest `cultureKey` used; a longer one is cut to this length. */
 export declare const MAX_CULTURE_KEY_LENGTH = 64;
 /** Most names in one place group. */
