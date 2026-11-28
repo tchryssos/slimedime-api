@@ -4,7 +4,7 @@
  */
 import type { CultureCategory, CultureOption } from './cultures.js';
 import type { PersonIdentity, PersonRequest } from './people.js';
-import type { PlaceTag } from './places.js';
+import type { FeatureType, PlaceTag } from './places.js';
 export declare const WORLD_NAMES_PATH = "/api/rpg/world/names";
 /** Longest seed used; a longer one is cut to this length. */
 export declare const MAX_SEED_LENGTH = 128;
@@ -40,6 +40,11 @@ export interface PlaceGroupRequest extends CultureKeyed {
      * lands, where "Creek" or "Mount" would describe a spot.
      */
     bare?: boolean;
+    /**
+     * Name natural features of this type instead of settlements: "Lake
+     * Velmar", "Velmar Mountains". Tags and `bare` don't apply.
+     */
+    feature?: FeatureType;
 }
 /**
  * Groups that leave out their culture each pick one from the pool. Groups
